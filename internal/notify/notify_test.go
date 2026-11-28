@@ -202,6 +202,18 @@ func TestWithApplied(t *testing.T) {
 	if len(updated) != 1 || updated[0].Status != "updated" || updated[0].Kind != "tag" {
 		t.Errorf("updated: %+v; want only the outcome, of kind tag", updated)
 	}
+	for _, status := range []string{"rolled-back", "failed"} {
+		got := WithApplied(
+			offered,
+			NewApplied(web, status, "docker.io/library/nginx:1.27", "docker.io/library/nginx:1.31", "unhealthy"),
+		)
+		if len(got) != 1 || got[0].Status != status {
+			t.Errorf("%s: %+v; want only the outcome, which names the ref", status, got)
+		}
+		if title, _ := Message(Batch{Transitions: got}); strings.Contains(title, "available") {
+			t.Errorf("%s: title %q still counts an update available", status, title)
+		}
+	}
 	refused := WithApplied(
 		offered,
 		NewApplied(web, "refused", "docker.io/library/nginx:1.27", "docker.io/library/nginx:1.31", "snapshots"),

@@ -238,7 +238,8 @@ operation waits and the event stream. Stopping `serve` waits for a running
 update. If Incus kills the process first, the claim is left, and the next cycle
 rolls the update back once the claim expires. The updated instances are then
 checked again, and the same message carries the outcomes, in place of the
-"update available" line of an instance that was updated.
+"update available" line of an instance that was updated, rolled back or failed.
+A refusal's line prints no ref, so its instance keeps that line, which names it.
 
 ### Notifications
 

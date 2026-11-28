@@ -94,10 +94,10 @@ func NewApplied(t incus.Target, status, from, to, reason string) Transition {
 	}
 }
 
-// WithApplied adds an update's outcome; an instance that updated loses its "update available" line.
+// WithApplied adds an update's outcome in place of the instance's offer line, but for a refusal.
 func WithApplied(changes []Transition, applied Transition) []Transition {
 	out := slices.Clone(changes)
-	if applied.Status == statusUpdated {
+	if slices.Contains([]string{statusUpdated, statusRolledBack, statusFailed}, applied.Status) {
 		out = slices.DeleteFunc(out, func(tr Transition) bool {
 			return tr.Project == applied.Project && tr.Instance == applied.Instance
 		})

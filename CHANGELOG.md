@@ -17,6 +17,8 @@ get an entry.
 
 - A failed update's reason says "ic-healthd did not report the instance
   stopped", instead of the unclear "the health check did not report the stop".
+- A notification for an update that rolled back or failed no longer repeats the
+  instance as "update available" beside the outcome.
 
 ## [0.6.0-beta.6] - 2026-11-28
 
