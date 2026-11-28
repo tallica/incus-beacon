@@ -638,7 +638,8 @@ func TestApplyNeedsTheHealthCheckToSeeTheStop(t *testing.T) {
 	t.Parallel()
 	f := withHealth(newFake(), nil) // ic-healthd is down: the old "healthy" stays
 	o := apply(t, f, target())
-	if o.Status != RolledBack || !strings.Contains(o.Reason, "did not report the stop") || len(f.rebuilds) != 0 {
+	if o.Status != RolledBack || !strings.Contains(o.Reason, "did not report the instance stopped") ||
+		len(f.rebuilds) != 0 {
 		t.Errorf(
 			"outcome %+v, rebuilds %v; want a restart on the old image, never trusting the old status",
 			o,

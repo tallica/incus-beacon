@@ -13,6 +13,11 @@ get an entry.
 
 ## [Unreleased]
 
+### Fixed
+
+- A failed update's reason says "ic-healthd did not report the instance
+  stopped", instead of the unclear "the health check did not report the stop".
+
 ## [0.6.0-beta.6] - 2026-11-28
 
 ### Fixed

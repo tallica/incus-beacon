@@ -770,7 +770,7 @@ func (u *updater) stopSeen(ctx context.Context) error {
 		return err
 	})
 	if err != nil {
-		return fmt.Errorf("the health check did not report the stop; is ic-healthd running? %w", err)
+		return fmt.Errorf("ic-healthd did not report the instance stopped; is it running? %w", err)
 	}
 	return nil
 }
