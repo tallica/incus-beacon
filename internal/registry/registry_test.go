@@ -47,7 +47,7 @@ func TestResolveIndex(t *testing.T) {
 	if img.Digest != idx.digest || img.ManifestDigest != amd.digest {
 		t.Errorf("digests %+v, want index %s and manifest %s", img, idx.digest, amd.digest)
 	}
-	if want := Fingerprint([]string{layerA, layerB}); img.Fingerprint != want {
+	if want := Fingerprint(idx.digest, []string{layerA, layerB}); img.Fingerprint != want {
 		t.Errorf("fingerprint %s, want %s", img.Fingerprint, want)
 	}
 
@@ -136,7 +136,7 @@ func TestResolveDockerManifest(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if img.Digest != m.digest || img.ManifestDigest != m.digest || img.Fingerprint != Fingerprint([]string{layerC}) {
+	if img.Digest != m.digest || img.ManifestDigest != m.digest || img.Fingerprint != Fingerprint(m.digest, []string{layerC}) {
 		t.Errorf("single manifest: %+v", img)
 	}
 }

@@ -672,7 +672,7 @@ func (u *updater) staleEnv(ctx context.Context) (map[string]string, error) {
 			return err
 		}
 		// A moved tag no longer names the old image, so its environment says nothing.
-		if mustMatch && img.Fingerprint != u.t.BaseImage {
+		if mustMatch && !img.Matches(u.t.BaseImage) {
 			return nil
 		}
 		env, err := u.reg.Env(ctx, ref, img)

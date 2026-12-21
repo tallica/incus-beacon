@@ -300,7 +300,7 @@ func decide(p *plan, d *digestOutcome, tags *tagsOutcome) {
 		return
 	}
 	r.Status = Current
-	if d.img.Fingerprint != p.target.BaseImage {
+	if !d.img.Matches(p.target.BaseImage) {
 		r.Status, r.Latest, r.LatestDigest = UpdateAvailable, p.ref.Tag+"@"+short(d.img.Digest), d.img.Digest
 		p.rebuilt = &d.img
 	}

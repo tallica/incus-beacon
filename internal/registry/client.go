@@ -89,7 +89,9 @@ type Image struct {
 	Digest         string
 	ManifestDigest string
 	Fingerprint    string
-	Config         ocispec.Descriptor
+	// LegacyFingerprint is what Incus before 7.7 recorded for the same image.
+	LegacyFingerprint string
+	Config            ocispec.Descriptor
 }
 
 // Head uses HEAD, which Docker Hub doesn't count against its pull limit.
@@ -146,7 +148,8 @@ func (c *Client) Resolve(ctx context.Context, ref Ref, platform Platform) (Image
 	for _, l := range manifest.Layers {
 		layers = append(layers, l.Digest.String())
 	}
-	img.Fingerprint = Fingerprint(layers)
+	img.Fingerprint = Fingerprint(img.Digest, layers)
+	img.LegacyFingerprint = LegacyFingerprint(layers)
 	img.Config = manifest.Config
 	return img, nil
 }

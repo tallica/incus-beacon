@@ -19,6 +19,8 @@ get an entry.
   stopped", instead of the unclear "the health check did not report the stop".
 - A notification for an update that rolled back or failed no longer repeats the
   instance as "update available" beside the outcome.
+- Instances created on Incus 7.7 or later no longer show `update-available`
+  forever, so `--update` stops rebuilding them every cycle.
 
 ## [0.6.0-beta.6] - 2026-11-28
 
