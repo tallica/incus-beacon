@@ -1,6 +1,6 @@
 # Builds natively on the build host and cross-compiles, so a multi-arch build
 # needs no emulation.
-FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine@sha256:0a5f7fe796599ff487605987432e7619ae45beeb2fba4c2ce0b907879932aebf AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS build
 ARG TARGETOS TARGETARCH
 ARG VERSION=dev COMMIT= DATE=
 WORKDIR /src
@@ -17,7 +17,7 @@ RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath \
 RUN mkdir /out/state
 
 # busybox rather than scratch: health checks need wget, and incus exec a shell.
-FROM busybox:1.38-musl@sha256:80e38f9a1b39188b8bdb28879178edb322a4402b081a9aedda1924609decd6f6
+FROM busybox:1.38-musl@sha256:d08c8fa1bd2ff48a2e28bab531d5076edf66eed42730a526557206210ebe529c
 ARG VERSION=dev COMMIT=
 LABEL org.opencontainers.image.title="incus-beacon" \
       org.opencontainers.image.description="Reports newer registry images for Incus OCI instances" \
